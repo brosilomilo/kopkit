@@ -1189,8 +1189,24 @@ dialog::backdrop {
 }
 
 @media (max-width: 820px) {
+  /* tombol garis dua: berubah jadi X saat menu terbuka */
   .burger {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+  }
+  .burger span {
+    width: 24px;
+    margin: 0;
+    transition: transform .35s ease;
+  }
+  .burger[aria-expanded="true"] span:first-child {
+    transform: translateY(4.5px) rotate(45deg);
+  }
+  .burger[aria-expanded="true"] span:last-child {
+    transform: translateY(-4.5px) rotate(-45deg);
   }
   .hide-mobile {
     display: none;
@@ -1201,22 +1217,42 @@ dialog::backdrop {
     text-align: center;
     color: var(--w);
   }
+  /* laci menu: setengah lebar layar di kanan, maksimal seperempat tinggi layar, bisa di-scroll */
   .nav nav {
-    display: none;
     position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+    top: calc(100% + 6px);
+    right: 12px;
+    left: auto;
+    width: 50%;
+    min-width: 180px;
+    max-width: 280px;
+    max-height: 25vh;
+    max-height: 25svh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     flex-direction: column;
-    gap: 8px;
-    background: rgba(255,255,255,.68);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(0,0,0,.08);
-    padding: 12px 20px 20px;
+    align-items: flex-end;
+    text-align: right;
+    gap: 6px;
+    padding: 12px 18px 14px;
+    background: rgba(255,255,255,.97);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease, visibility .3s;
   }
   .nav nav.open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+  }
+  .nav nav a {
+    flex: none;
   }
   .two,
   .contact,
