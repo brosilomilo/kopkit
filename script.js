@@ -126,6 +126,12 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 const reveal = () => requestAnimationFrame(() => document.querySelectorAll(".page.on .rv:not(.in)").forEach(el => io.observe(el)));
 addEventListener("hashchange", () => { route(); reveal(); }); route(); reveal();
 $("#burger").onclick = () => { const o = $("#menuNav").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); updateNav(); };
+// petunjuk scroll: tampil selama laci masih bisa digulir ke bawah
+const mn = $("#menuNav");
+const checkMore = () => mn.classList.toggle("more", mn.classList.contains("open") && mn.scrollHeight - mn.clientHeight - mn.scrollTop > 6);
+mn.addEventListener("scroll", checkMore, { passive: true });
+$("#burger").addEventListener("click", () => setTimeout(checkMore, 0));
+addEventListener("resize", checkMore);
 // tutup laci menu saat klik di luar atau tekan Esc
 const closeNav = () => { $("#menuNav").classList.remove("open"); $("#burger").setAttribute("aria-expanded", "false"); updateNav(); };
 document.addEventListener("click", e => { if (!e.target.closest(".nav")) closeNav(); });
