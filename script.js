@@ -126,6 +126,10 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 const reveal = () => requestAnimationFrame(() => document.querySelectorAll(".page.on .rv:not(.in)").forEach(el => io.observe(el)));
 addEventListener("hashchange", () => { route(); reveal(); }); route(); reveal();
 $("#burger").onclick = () => { const o = $("#menuNav").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); updateNav(); };
+// tutup laci menu saat klik di luar atau tekan Esc
+const closeNav = () => { $("#menuNav").classList.remove("open"); $("#burger").setAttribute("aria-expanded", "false"); updateNav(); };
+document.addEventListener("click", e => { if (!e.target.closest(".nav")) closeNav(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeNav(); });
 
 renderShowcase();
 
