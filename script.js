@@ -8,12 +8,12 @@
 const CFG = {
   wa: "628116683115",                                         // nomor WhatsApp (format 62..., tanpa +)
   instagram: "https://instagram.com/kopkit.idn",
-  tiktok: "https://tiktok.com/@kopkit",
-  delivery: { GoFood: "#", GrabFood: "#", ShopeeFood: "#" },  // ganti dengan link toko kamu
+  tiktok: "https://www.tiktok.com/@tokokopikita",
+  delivery: { GoFood: "https://gofood.co.id/padang/restaurant/toko-kopi-kita-kopkit-abdul-muis-0c4f88d0-48a9-4022-b294-a2f90d1d1bf3", GrabFood: "https://dineout.grab.com/id/id/restaurants/toko-kopi-kita-kopkit-abdul-muis--6-C3UUN2TUC2A3LX?utm_source=grabfood", ShopeeFood: "https://shopee.co.id/now-food/shop/615092?shareChannel=whatsapp&stm_medium=referral&stm_source=https%3A%2F%2Flinktr.ee%2F-rw&uls_trackid=57bfhgdj00tl" },  // link toko kamu
   hours: "Buka 24 jam, setiap hari"
 };
 
-// Cerita di balik Kopkit — ubah sesuai cerita asli tim
+// Cerita di balik Kopkit 
 const STORIES = [
   ["Di balik bar", "Satu cangkir, dikerjakan sungguh-sungguh", "Di balik meja bar, barista kami meracik pesanan satu per satu, dari menarik espresso sampai gelasnya sampai di tanganmu.", "story-bar"],
   ["Tim Kita", "Kenalan dengan pilihan barista", "Barista kami juga punya favorit. Lewat Barista Kita Picks, mereka berbagi minuman andalan untuk kamu coba.", "story-tim"],
@@ -109,7 +109,7 @@ $("#hSocial").innerHTML = [
   [`https://wa.me/${CFG.wa}`, "WhatsApp", SVG('<path d="M4 20l1.4-4.2A8.2 8.2 0 1 1 8.3 18.7z"/><path d="M9.2 8.8c.2 2.6 2.4 4.8 5 5l1-1.2-1.8-1-.8.7a3.6 3.6 0 0 1-1.6-1.6l.7-.8-1-1.8z"/>')]
 ].map(([u, n, i]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${i}</a>`).join("");
 
-$("#fSocial").innerHTML = `<strong>Ikuti kami</strong><p><a href="${CFG.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${CFG.tiktok}" target="_blank" rel="noopener">TikTok</a></p>`;
+$("#fSocial").innerHTML = `<strong>Ikuti kami</strong><p><a href="${CFG.instagram}" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@tokokopikita" target="_blank" rel="noopener">TikTok</a></p>`;
 
 /* ---------- Booking ---------- */
 const renderBookings = () => {
