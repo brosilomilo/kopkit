@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopkit — Coffee, Workspace, & Hangout</title>
+<meta name="description" content="Kopkit: kopi, tempat kerja, dan tempat nongkrong. Lihat menu, lokasi cabang, dan reservasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="nav">
+  <a href="#home" class="logo" aria-label="Kopkit">
+    <!-- Ganti logo: timpa file images/logo.png -->
+    <img src="images/logo.png" alt="" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+    <span>Kopkit</span>
+  </a>
+  <nav id="menuNav" aria-label="Navigasi utama">
+    <a href="#home" data-p="home">Home</a>
+    <a href="#menu" data-p="menu">Menu</a>
+    <a href="#booking" data-p="booking">Booking</a>
+    <a href="#about" data-p="about">About</a>
+    <a href="#stories" data-p="stories">Our Stories</a>
+    <a href="#outlets" data-p="outlets">Outlets</a>
+    <a href="#fasilitas" data-p="fasilitas">Fasilitas</a>
+    <a href="#kontak" class="btn btn-sm only-mobile">Hubungi Kami</a>
+  </nav>
+  <a href="#kontak" class="btn btn-sm hide-mobile">Hubungi Kami</a>
+  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="page" id="p-home">
+  <div class="hero">
+    <div class="hero-in">
+      <div class="hero-txt">
+        <h1>Ruang hangat<br>untuk teman kita.</h1>
+        <span class="hero-line"></span>
+        <div class="hero-icons" aria-hidden="true">
+          <div><svg viewBox="0 0 24 24"><path d="M5 9h11v4.5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 13.5z"/><path d="M16 10h1.5a2.3 2.3 0 0 1 0 4.6H16"/><path d="M8 3.5v2M11 3.5v2M14 3.5v2"/></svg>Ngopi</div>
+          <div><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></svg>Kerja</div>
+          <div><svg viewBox="0 0 24 24"><path d="M4 5h11v7H9l-3.5 3v-3H4z"/><path d="M18 9h2v8h-1v3l-3-3h-5v-2"/></svg>Kumpul</div>
+        </div>
+        <p>Kopkit — Coffee, Workspace, &amp; Hangout. Tempat ngopi, kerja, dan berkumpul dengan suasana yang bikin betah.</p>
+        <div class="cta">
+          <a href="#menu" class="btn">Lihat Menu</a>
+          <button class="btn btn-ghost-d" id="openLoc">Lokasi Kami</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-photo" role="img" aria-label="Foto Kopkit"></div>
+        <div class="hero-badge">Buka<br>24 jam</div>
+      </div>
+    </div>
+    <div class="hero-social" id="hSocial"></div>
+  </div>
+
+  <div class="wrap sec intro">
+    <div class="rv">
+      <h2>Selamat datang di Kopkit</h2>
+      <span class="dash"></span>
+    </div>
+    <div class="rv" style="--d:.15s">
+      <p>Kopkit adalah tempat untuk memulai hari dengan kopi yang pas, menyelesaikan pekerjaan dengan tenang, lalu menutup sore bersama teman. Semua dibuat sederhana: kopi susu andalan, makanan hangat, dan ruangan yang nyaman untuk berlama-lama.</p>
+      <p><a class="link" href="#stories">Baca cerita kami</a></p>
+    </div>
+  </div>
+
+  <div class="wrap sec showcase-sec">
+    <h2 class="rv">Dari dalam Kopkit</h2>
+    <div class="showcase" id="showcase"></div>
+  </div>
+
+  <div class="soft sec" id="fasilitas">
+    <div class="wrap">
+      <h2 class="rv center-t">Fasilitas &amp; vibe</h2>
+      <p class="sub rv center-t">Semua yang kamu butuhkan untuk kerja, belajar, atau sekadar ngobrol.</p>
+      <div class="road" id="facGrid"></div>
+    </div>
+  </div>
+
+  <div class="wrap sec">
+    <h2 class="rv">Kata #Temankita</h2>
+    <p class="sub rv">Ulasan bintang 5 dari Google Review.</p>
+    <div class="grid3" id="revGrid"></div>
+  </div>
+
+  <div class="band rv">
+    <h2>Lapar atau haus?</h2>
+    <a href="#menu" class="btn btn-light">Lihat Menu</a>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="page" id="p-menu">
+  <div class="wrap sec">
+    <h1 class="ph1">Menu</h1>
+    <p class="sub">Menu yang ada di Kopkit untuk #Temankita</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="grid" id="menuGrid"></div>
+    <div class="addon"><h3>Add on</h3><div id="addons"></div></div>
+    <div class="order">
+      <div><h3>Pesan online</h3><p>Males keluar? Pesan lewat aplikasi favoritmu.</p></div>
+      <div class="order-btns" id="orderBtns"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section class="page" id="p-booking">
+  <div class="wrap sec">
+    <h1 class="ph1">Booking</h1>
+    <p class="sub">Meeting room dan paket acara di Kopkit.</p>
+    <div class="grid3" id="bookGrid"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" id="p-about">
+  <div class="wrap sec">
+    <h1 class="ph1">Tentang Kopkit</h1>
+    <div class="two">
+      <div class="rv">
+        <h2>Cerita kami</h2>
+        <p>Kopkit, Toko Kopi Kita, adalah rumah untuk tiga hal: ngopi, kerja, dan kumpul bareng. Kami ingin kopi enak bisa dinikmati siapa saja, di tempat yang membuat orang betah.</p>
+        <p>Dari balik bar sampai ke meja, tim kami meracik minuman, menyiapkan makanan, dan menjaga ruangan tetap nyaman. Kamu yang datang kami panggil #TemanKita.</p>
+        <p>Kini Kopkit bisa kamu temui di Padang, serta di Panam, Pekanbaru.</p>
+      </div>
+      <div class="img rv" style="--i:url(images/about.jpg);--d:.15s"></div>
+    </div>
+  </div>
+  <div class="soft sec">
+    <div class="wrap">
+      <h2 class="rv">Kopi &amp; bahan baku</h2>
+      <div class="grid3">
+        <div class="card pad rv"><h3>Biji pilihan</h3><p>Kopi Susu Kamu memakai 100% arabica untuk rasa yang halus dan seimbang.</p></div>
+        <div class="card pad rv" style="--d:.12s"><h3>Susu &amp; cokelat</h3><p>Disiapkan segar setiap hari, dengan oat milk untuk kamu yang ingin alternatif.</p></div>
+        <div class="card pad rv" style="--d:.24s"><h3>Dapur sendiri</h3><p>Nasi, mie, dan camilan dimasak saat dipesan dari bahan yang kami pilih sendiri.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap sec">
+    <h2 class="rv">Galeri</h2>
+    <div class="masonry" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ============ OUR STORIES ============ -->
+<section class="page" id="p-stories">
+  <div class="wrap sec">
+    <h1 class="ph1">Our Stories</h1>
+    <p class="sub">Kabar, cerita, dan momen terbaru dari Kopkit. Selengkapnya di Instagram.</p>
+    <div class="stories" id="storyList"></div>
+    <p class="center"><a class="btn" id="igBtn" target="_blank" rel="noopener">Ikuti @kopkit.idn</a></p>
+  </div>
+</section>
+
+<!-- ============ OUTLETS ============ -->
+<section class="page" id="p-outlets">
+  <div class="wrap sec">
+    <h1 class="ph1">Lokasi &amp; kontak</h1>
+    <p class="sub">Pilih cabang untuk melihat alamat, jam buka, dan peta.</p>
+    <div class="tabs" id="outTabs"></div>
+    <div class="two loc">
+      <div class="info card pad" id="outInfo"></div>
+      <div class="mapbox"><iframe id="map" title="Peta Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+    <a class="btn" id="openMaps" target="_blank" rel="noopener">Buka di Google Maps</a>
+
+    <div class="contact one" id="kontak">
+      <div>
+        <h2>Reservasi &amp; kontak</h2>
+        <p>Booking meja, kumpul komunitas, atau acara privat? Hubungi kami lewat WhatsApp.</p>
+        <a class="btn" id="waDirect" target="_blank" rel="noopener">Chat WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong class="flogo">Kopkit</strong><p>Coffee, Workspace, &amp; Hangout</p></div>
+    <div id="fAddr"></div>
+    <div id="fSocial"></div>
+  </div>
+  <p class="copy">© <span id="yr"></span> Kopkit. Semua hak dilindungi.</p>
+</footer>
+
+<dialog id="locDlg">
+  <h3>Pilih cabang</h3>
+  <div id="locList"></div>
+  <button class="btn btn-ghost-d" id="closeLoc">Tutup</button>
+</dialog>
+
+<script src="firebase-config.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

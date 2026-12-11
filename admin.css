@@ -1,0 +1,281 @@
+/* ==========================================================
+   admin.css — tambahan untuk admin.html (memakai style.css)
+   ========================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+.bar-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.narrow {
+  max-width: 560px;
+  margin: 20px auto;
+}
+
+.narrow .ph1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.steps {
+  margin: 0 0 16px 20px;
+  display: grid;
+  gap: 6px;
+}
+
+pre {
+  background: var(--k);
+  color: var(--w);
+  padding: 16px;
+  border-radius: var(--r);
+  overflow-x: auto;
+  font-size: .85rem;
+}
+
+.err {
+  color: var(--k);
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.err:empty {
+  display: none;
+}
+
+.hint {
+  color: var(--mute);
+  font-size: .85rem;
+  margin: -4px 0 12px;
+}
+
+.tab {
+  display: none;
+}
+
+.tab.on {
+  display: block;
+  animation: fade .6s ease;
+}
+
+.btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0 22px;
+}
+
+label.btn {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.hero-prev {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  max-width: 320px;
+  margin-inline: auto;
+  border-radius: 50% 50% 12px 12px / 40% 40% 12px 12px;
+  border: 2px solid var(--k);
+  background: var(--soft);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.hero-prev::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hero-img) var(--hero-x, 50%) var(--hero-y, 50%) / cover;
+  transform: scale(var(--hero-zoom, 1));
+  transform-origin: var(--hero-x, 50%) var(--hero-y, 50%);
+}
+
+.hero-prev.drag {
+  cursor: grabbing;
+}
+
+.hero-prev.hp {
+  max-width: 220px;
+}
+
+.hp-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  transform: translateX(-50%);
+  z-index: 1;
+  background: #000a;
+  color: var(--w);
+  font-size: .8rem;
+  padding: 3px 12px;
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+.zoom input {
+  flex: 1;
+  max-width: 360px;
+  accent-color: var(--k);
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.admin-grid .frame {
+  padding: 10px 10px 14px;
+}
+
+.admin-grid .pic {
+  aspect-ratio: 3 / 4;
+  margin-bottom: 10px;
+}
+
+.admin-grid .btns {
+  margin: 8px 0 0;
+}
+
+.admin-grid label {
+  margin-bottom: 4px;
+}
+
+.item-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.outlet h3 {
+  font-size: 1.6rem;
+}
+
+.outlet p {
+  color: var(--mute);
+  font-size: .9rem;
+}
+
+dialog.wide {
+  width: min(94vw, 520px);
+  max-height: 92vh;
+}
+
+.img-pick {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.thumb.mini {
+  width: 96px;
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 2rem;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: var(--k);
+  color: var(--w);
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+  z-index: 50;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+.empty {
+  color: var(--mute);
+  padding: 20px 0;
+}
+
+.prices {
+  border: 0;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.prices legend {
+  font-weight: 500;
+  font-size: .92rem;
+  padding: 0;
+}
+
+.prow {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.prow input {
+  margin-top: 0;
+}
+
+.prow .btn {
+  margin: 0;
+  padding: 6px 14px;
+}
+
+.prices > .btn {
+  margin: 10px 0 0;
+}
+
+.crop-frame {
+  position: relative;
+  overflow: hidden;
+  margin: 12px auto 0;
+  border-radius: var(--r);
+  border: 2px solid var(--k);
+  background: var(--soft);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.crop-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hero-img) var(--hero-x, 50%) var(--hero-y, 50%) / cover;
+  transform: scale(var(--hero-zoom, 1));
+  transform-origin: var(--hero-x, 50%) var(--hero-y, 50%);
+}
+
+.crop-frame.drag {
+  cursor: grabbing;
+}
+
+.img-pick .btns {
+  margin: 0;
+}
