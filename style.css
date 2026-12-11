@@ -1236,6 +1236,8 @@ dialog::backdrop {
     gap: 6px;
     padding: 12px 18px 14px;
     background: rgba(255,255,255,.97);
+    scrollbar-width: thin;
+    scrollbar-color: var(--k) transparent;
     border: 1px solid var(--line);
     border-radius: 14px;
     box-shadow: 0 12px 30px rgba(0,0,0,.12);
@@ -1254,6 +1256,26 @@ dialog::backdrop {
   .nav nav a {
     flex: none;
   }
+  /* petunjuk scroll: pudar putih + panah kecil di bawah laci, muncul selama masih ada menu di bawahnya */
+  .nav nav::after {
+    content: "";
+    flex: none;
+    position: sticky;
+    bottom: -14px;
+    align-self: stretch;
+    height: 38px;
+    margin: -38px -18px -14px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l6 6 6-6'/%3E%3C/svg%3E") center bottom 8px / 16px 10px no-repeat,
+      linear-gradient(rgba(255,255,255,0), #fff 75%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+  .nav nav.more::after {
+    opacity: 1;
+    animation: nudge 1.6s ease-in-out infinite;
+  }
   .two,
   .contact,
   .story,
@@ -1268,6 +1290,15 @@ dialog::backdrop {
   }
   .showcase .frame:nth-child(even) {
     margin-top: 0;
+  }
+}
+
+@keyframes nudge {
+  0%, 100% {
+    background-position: center bottom 8px, 0 0;
+  }
+  50% {
+    background-position: center bottom 4px, 0 0;
   }
 }
 
