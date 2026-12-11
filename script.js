@@ -1,12 +1,12 @@
 /* ================= PENGATURAN — edit bagian ini ================= */
 const CFG = {
-  wa: "628116683115",                       
+  wa: "628116683115",                       // nomor WhatsApp (format 62..., tanpa +)
   instagram: "https://instagram.com/kopkit.idn",
   tiktok: "https://www.tiktok.com/@tokokopikita",
-  delivery: { GoFood: "#", GrabFood: "#", ShopeeFood: "#" }, 
+  delivery: { GoFood: "#", GrabFood: "#", ShopeeFood: "#" }, // ganti dengan link toko kamu
   hours: "Buka 24 jam, setiap hari"
 };
-const STORIES = [ // cerita di balik Kopkit
+const STORIES = [ // cerita di balik Kopkit — ubah sesuai cerita asli tim
   ["Di balik bar","Satu cangkir, dikerjakan sungguh-sungguh","Di balik meja bar, barista kami meracik pesanan satu per satu, dari menarik espresso sampai gelasnya sampai di tanganmu.","story-bar"],
   ["Tim Kita","Kenalan dengan pilihan barista","Barista kami juga punya favorit. Lewat Barista Kita Picks, mereka berbagi minuman andalan untuk kamu coba.","story-tim"],
   ["Bareng-bareng","Merayakan momen bersama","Potong pita, foto bareng, dan antar pesanan. Setiap momen Kopkit terasa lebih hangat karena dijalani ramai-ramai.","story-bareng"],
@@ -52,7 +52,7 @@ $("#igBtn").href = CFG.instagram;
 $("#orderBtns").innerHTML = Object.entries(CFG.delivery).map(([n,u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
 $("#yr").textContent = new Date().getFullYear();
 $("#waDirect").href = `https://wa.me/${CFG.wa}?text=${encodeURIComponent("Halo Kopkit, saya ingin...")}`;
-const renderFooter = () => { $("#fAddr").innerHTML = `<strong>Kontak</strong><p><a href="https://wa.me/${CFG.wa}" target="_blank" rel="noopener">WhatsApp</a>`; };
+const renderFooter = () => { $("#fAddr").innerHTML = `<strong>Kontak</strong><p><a href="https://wa.me/${CFG.wa}" target="_blank" rel="noopener">WhatsApp</a></p>`; };
 const SVG = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 $("#hSocial").innerHTML = [
   [CFG.instagram, "Instagram", SVG('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/>')],
