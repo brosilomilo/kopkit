@@ -1392,3 +1392,12 @@ dialog::backdrop {
     padding: 2px 8px;
   }
 }
+
+/* tombol "Hubungi Kami" di laci navbar (HP) lebih kecil */
+@media (max-width: 820px) {
+  .nav nav a.only-mobile {
+    font-size: .75rem;
+    line-height: 1.2;
+    padding: 6px 12px;
+  }
+}
