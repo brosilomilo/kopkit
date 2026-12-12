@@ -3,7 +3,7 @@ const CFG = {
   wa: "628116683115",                       // nomor WhatsApp (format 62..., tanpa +)
   instagram: "https://instagram.com/kopkit.idn",
   tiktok: "https://www.tiktok.com/@tokokopikita",
-  delivery: { GoFood: "#", GrabFood: "#", ShopeeFood: "#" }, // ganti dengan link toko kamu
+  delivery: { GoFood: "https://food.grab.com/id/en/restaurant/toko-kopi-kita-abdul-muis-delivery/6-C3UUN2TUC2A3LX", GrabFood: "https://food.grab.com/id/en/restaurant/toko-kopi-kita-abdul-muis-delivery/6-C3UUN2TUC2A3LX", ShopeeFood: "https://shopee.co.id/universal-link/now-food/shop/615092?deep_and_deferred=1&shareChannel=whatsapp" }, // ganti dengan link toko kamu
   hours: "Buka 24 jam, setiap hari"
 };
 const STORIES = [ // cerita di balik Kopkit — ubah sesuai cerita asli tim
