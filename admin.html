@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin — Kopkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="nav">
+  <a href="admin.html" class="logo" aria-label="Kopkit Admin">
+    <img src="images/logo.png" alt="" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+    <span>Kopkit</span>
+  </a>
+  <div class="bar-actions">
+    <a class="btn btn-sm btn-ghost-d" href="index.html" target="_blank">Lihat website</a>
+    <button class="btn btn-sm" id="logout" hidden>Keluar</button>
+  </div>
+</header>
+
+<main class="wrap sec">
+
+  <!-- Belum diatur -->
+  <section id="setup" class="card pad narrow" hidden>
+    <h1 class="ph1">Atur Firebase dulu</h1>
+    <p class="sub">Admin butuh database agar perubahan terlihat oleh semua pengunjung.</p>
+    <ol class="steps">
+      <li>Buka <b>console.firebase.google.com</b>, buat project baru.</li>
+      <li><b>Build &gt; Authentication</b>: aktifkan <b>Email/Password</b>, lalu tambahkan akun owner di tab Users.</li>
+      <li><b>Build &gt; Firestore Database</b>: buat database (mode production).</li>
+      <li>Tab <b>Rules</b> Firestore, tempel aturan di bawah, lalu Publish.</li>
+      <li><b>Project settings &gt; Your apps &gt; Web</b>: salin konfigurasi ke file <b>firebase-config.js</b>.</li>
+    </ol>
+<pre>rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null
+                   &amp;&amp; request.auth.token.email == 'EMAIL_OWNER@contoh.com';
+    }
+  }
+}</pre>
+  </section>
+
+  <!-- Login -->
+  <section id="login" class="card pad narrow" hidden>
+    <h1 class="ph1">Masuk admin</h1>
+    <form id="loginForm">
+      <label>Email<input type="email" name="email" required autocomplete="username"></label>
+      <label>Kata sandi<input type="password" name="pass" required autocomplete="current-password"></label>
+      <button class="btn" type="submit">Masuk</button>
+      <p class="err" id="loginErr" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Aplikasi -->
+  <div id="app" hidden>
+    <h1 class="ph1">Kelola website</h1>
+    <p class="sub">Perubahan langsung tampil di website setelah disimpan.</p>
+    <div class="tabs" id="adminTabs">
+      <button class="on" data-t="hero">Hero</button>
+      <button data-t="showcase">Dari dalam Kopkit</button>
+      <button data-t="menu">Menu</button>
+      <button data-t="addons">Add-on</button>
+      <button data-t="outlets">Outlets</button>
+      <button data-t="bookings">Booking</button>
+      <button data-t="settings">Pengaturan</button>
+    </div>
+
+    <!-- Hero -->
+    <section class="tab on" id="t-hero">
+      <p class="sub">Foto lengkung di bagian paling atas halaman Home. Geser foto di bingkai bawah untuk memilih bagian yang ditampilkan, dan atur zoom bila perlu. Tombol Desktop/HP hanya mengubah ukuran pratinjau.</p>
+      <div class="tabs" id="heroView">
+        <button class="on" data-v="desk">Tampilan desktop</button>
+        <button data-v="hp">Tampilan HP</button>
+      </div>
+      <div class="hero-prev" id="heroPrev"><span class="hp-hint">Geser foto untuk mengatur</span></div>
+      <label class="zoom">Zoom<input type="range" id="heroZoom" min="1" max="3" step="0.05" value="1"></label>
+      <div class="btns">
+        <label class="btn btn-ghost-d">Pilih foto<input type="file" accept="image/*" hidden id="heroFile"></label>
+        <button class="btn btn-ghost-d" id="heroCenter">Atur ulang posisi</button>
+        <button class="btn" id="heroSave">Simpan hero</button>
+        <button class="btn btn-ghost-d" id="heroReset">Kembali ke foto bawaan</button>
+      </div>
+    </section>
+
+    <!-- Showcase -->
+    <section class="tab" id="t-showcase">
+      <p class="sub">Foto beretalase di Home. Tambah, ganti, atau hapus foto dan keterangannya.</p>
+      <div class="btns">
+        <button class="btn" id="scAdd">Tambah foto</button>
+        <button class="btn btn-ghost-d" id="scSeed" hidden>Mulai dari foto bawaan</button>
+      </div>
+      <div class="admin-grid" id="scList"></div>
+    </section>
+
+    <!-- Menu -->
+    <section class="tab" id="t-menu">
+      <div class="tabs" id="mTabs"></div>
+      <div class="btns">
+        <button class="btn" id="mAdd">Tambah menu</button>
+        <button class="btn btn-ghost-d" id="mSeed" hidden>Impor menu default</button>
+      </div>
+      <div class="grid" id="mList"></div>
+    </section>
+
+    <!-- Add-on -->
+    <section class="tab" id="t-addons">
+      <div class="tabs" id="aTabs"></div>
+      <div class="btns">
+        <button class="btn" id="aAdd">Tambah add-on</button>
+        <button class="btn btn-ghost-d" id="aSeed" hidden>Impor add-on default</button>
+      </div>
+      <div class="grid" id="aList"></div>
+    </section>
+
+    <!-- Booking -->
+    <section class="tab" id="t-bookings">
+      <div class="btns">
+        <button class="btn" id="bAdd">Tambah paket</button>
+        <button class="btn btn-ghost-d" id="bSeed" hidden>Impor booking default</button>
+      </div>
+      <div class="grid" id="bList"></div>
+    </section>
+
+    <!-- Pengaturan -->
+    <section class="tab" id="t-settings">
+      <p class="sub">Nomor WhatsApp, link sosial media, jam buka, dan link pesan antar. Perubahan tampil di website maksimal 10 menit setelah disimpan.</p>
+      <form id="sForm">
+        <label>Nomor WhatsApp<input name="wa" inputmode="numeric" placeholder="628123456789" required></label>
+        <p class="hint">Format 62..., tanpa tanda + atau spasi.</p>
+        <label>Link Instagram<input name="instagram" type="url" placeholder="https://instagram.com/..."></label>
+        <label>Link TikTok<input name="tiktok" type="url" placeholder="https://www.tiktok.com/@..."></label>
+        <label>Jam operasional<input name="hours" placeholder="Buka 24 jam, setiap hari"></label>
+        <label>Link GoFood<input name="GoFood" type="url"></label>
+        <label>Link GrabFood<input name="GrabFood" type="url"></label>
+        <label>Link ShopeeFood<input name="ShopeeFood" type="url"></label>
+        <p class="hint">Kosongkan link pesan antar yang tidak dipakai agar tombolnya tidak tampil.</p>
+        <button class="btn" type="submit">Simpan pengaturan</button>
+      </form>
+    </section>
+
+    <!-- Outlets -->
+    <section class="tab" id="t-outlets">
+      <div class="btns">
+        <button class="btn" id="oAdd">Tambah outlet</button>
+        <button class="btn btn-ghost-d" id="oSeed" hidden>Impor outlet bawaan</button>
+      </div>
+      <div class="admin-grid" id="oList"></div>
+    </section>
+  </div>
+</main>
+
+<dialog id="mDlg" class="wide">
+  <h3 id="mTitle">Menu</h3>
+  <form id="mForm">
+    <label>Kategori<select name="cat" id="mCat"></select></label>
+    <label>Nama menu<input name="name" required></label>
+    <label>Deskripsi<textarea name="desc" rows="2" placeholder="Rasa atau bahan"></textarea></label>
+    <fieldset class="prices">
+      <legend>Harga</legend>
+      <div id="mPrices"></div>
+      <button type="button" class="btn btn-sm btn-ghost-d" id="mAddPrice">+ Tambah harga</button>
+      <p class="hint">Isi Jenis bebas (mis. Regular, Large, Hot, 0,5 Liter). Kosongkan Jenis kalau hanya ada satu harga.</p>
+      <datalist id="priceLabels"></datalist>
+    </fieldset>
+    <div class="row">
+      <label>Label<select name="badge"><option value="">Tanpa label</option><option>Best Seller</option><option>Baru</option><option>Favorit</option><option>Vegan</option><option>Botolan</option></select></label>
+    </div>
+    <label>Emoji (tampil jika belum ada foto)<input name="emoji" maxlength="4" placeholder="☕"></label>
+    <div class="img-pick">
+      <div class="thumb mini" id="mPrev"></div>
+      <div class="btns">
+        <label class="btn btn-sm btn-ghost-d">Pilih foto<input type="file" accept="image/*" hidden id="mFile"></label>
+        <button type="button" class="btn btn-sm btn-ghost-d" id="mCrop">Atur posisi foto</button>
+        <button type="button" class="btn btn-sm btn-ghost-d" id="mNoImg">Hapus foto</button>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="btn" type="submit">Simpan</button>
+      <button class="btn btn-ghost-d" type="button" data-close>Batal</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="aDlg" class="wide">
+  <h3 id="aTitle">Add-on</h3>
+  <form id="aForm">
+    <label>Kelompok<select name="group" id="aGroup"></select></label>
+    <label>Nama add-on<input name="name" required></label>
+    <fieldset class="prices">
+      <legend>Harga</legend>
+      <div id="aPrices"></div>
+      <button type="button" class="btn btn-sm btn-ghost-d" id="aAddPrice">+ Tambah harga</button>
+      <p class="hint">Tampil di website dengan tanda +, mis. +5K. Kosongkan Jenis kalau hanya ada satu harga.</p>
+    </fieldset>
+    <label>Label<select name="badge"><option value="">Tanpa label</option><option>Baru</option><option>Favorit</option><option>Best Seller</option></select></label>
+    <div class="img-pick">
+      <div class="thumb mini" id="aPrev"></div>
+      <div class="btns">
+        <label class="btn btn-sm btn-ghost-d">Pilih foto<input type="file" accept="image/*" hidden id="aFile"></label>
+        <button type="button" class="btn btn-sm btn-ghost-d" id="aCrop">Atur posisi foto</button>
+        <button type="button" class="btn btn-sm btn-ghost-d" id="aNoImg">Hapus foto</button>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="btn" type="submit">Simpan</button>
+      <button class="btn btn-ghost-d" type="button" data-close>Batal</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="bDlg" class="wide">
+  <h3 id="bTitle">Booking</h3>
+  <form id="bForm">
+    <label>Nama paket<input name="name" required></label>
+    <label>Deskripsi<textarea name="desc" rows="2" placeholder="Kapasitas, durasi, fasilitas"></textarea></label>
+    <div class="row">
+      <label>Harga<input name="price" required placeholder="Rp1.500.000"></label>
+      <label>Harga coret (opsional)<input name="old" placeholder="Rp2.500.000"></label>
+    </div>
+    <div class="img-pick">
+      <div class="thumb mini" id="bPrev"></div>
+      <div class="btns">
+        <label class="btn btn-sm btn-ghost-d">Pilih foto<input type="file" accept="image/*" hidden id="bFile"></label>
+        <button type="button" class="btn btn-sm btn-ghost-d" id="bCrop">Atur posisi foto</button>
+        <button type="button" class="btn btn-sm btn-ghost-d" id="bNoImg">Hapus foto</button>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="btn" type="submit">Simpan</button>
+      <button class="btn btn-ghost-d" type="button" data-close>Batal</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="oDlg" class="wide">
+  <h3 id="oTitle">Outlet</h3>
+  <form id="oForm">
+    <label>Nama outlet<input name="name" required placeholder="Kopkit Panam"></label>
+    <label>Alamat lengkap<textarea name="addr" rows="2" required></textarea></label>
+    <label>Info parkir<input name="parking" placeholder="Parkir motor dan mobil tersedia"></label>
+    <label>Kata kunci Google Maps<input name="q" required placeholder="Kopkit Panam Pekanbaru"></label>
+    <label>Link Google Maps (tombol "Buka di Google Maps")<input name="url" type="url" placeholder="https://maps.app.goo.gl/..."></label>
+    <p class="hint">Ketik kata kunci seperti saat mencari di Google Maps. Peta di website mengikuti kata ini.</p>
+    <div class="btns">
+      <button class="btn" type="submit">Simpan</button>
+      <button class="btn btn-ghost-d" type="button" data-close>Batal</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cropDlg" class="wide">
+  <h3>Atur bagian foto</h3>
+  <p class="hint">Geser foto untuk memilih bagian yang tampil. Kotak ini seukuran tampilan di website.</p>
+  <div class="crop-frame" id="cropFrame"></div>
+  <label class="zoom">Zoom<input type="range" id="cropZoom" min="1" max="3" step="0.05" value="1"></label>
+  <div class="btns">
+    <button class="btn" type="button" id="cropOk">Selesai</button>
+    <button class="btn btn-ghost-d" type="button" id="cropReset">Atur ulang</button>
+    <button class="btn btn-ghost-d" type="button" data-close>Batal</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

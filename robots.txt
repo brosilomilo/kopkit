@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# GANTI namadomain.com dengan domain final
+Sitemap: https://namadomain.com/sitemap.xml
