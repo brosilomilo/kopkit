@@ -54,12 +54,14 @@ $("#yr").textContent = new Date().getFullYear();
 $("#waDirect").href = `https://wa.me/${CFG.wa}?text=${encodeURIComponent("Halo Kopkit, saya ingin...")}`;
 const renderFooter = () => { $("#fAddr").innerHTML = `<strong>Kontak</strong><p><a href="https://wa.me/${CFG.wa}" target="_blank" rel="noopener">WhatsApp</a></p>`; };
 const SVG = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-$("#hSocial").innerHTML = [
+const SOCIALS = [
   [CFG.instagram, "Instagram", SVG('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/>')],
   [CFG.tiktok, "TikTok", SVG('<path d="M13 3v11.2a3.4 3.4 0 1 1-3.4-3.4"/><path d="M13 3c.4 2.6 2.2 4.4 5 4.6"/>')],
   [`https://wa.me/${CFG.wa}`, "WhatsApp", SVG('<path d="M4 20l1.4-4.2A8.2 8.2 0 1 1 8.3 18.7z"/><path d="M9.2 8.8c.2 2.6 2.4 4.8 5 5l1-1.2-1.8-1-.8.7a3.6 3.6 0 0 1-1.6-1.6l.7-.8-1-1.8z"/>')]
-].map(([u, n, i]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${i}</a>`).join("");
-$("#fSocial").innerHTML = `<strong>Ikuti kami</strong><p><a href="${CFG.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${CFG.tiktok}" target="_blank" rel="noopener">TikTok</a></p>`;
+];
+const socLinks = list => list.map(([u, n, i]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${i}</a>`).join("");
+$("#hSocial").innerHTML = socLinks(SOCIALS);
+$("#fSocial").innerHTML = `<strong>Ikuti kami</strong><div class="fsoc">${socLinks(SOCIALS.slice(0, 2))}</div>`;
 
 // Booking
 const renderBookings = () => { $("#bookGrid").innerHTML = BOOKINGS.map((b,i) => `<article class="card rv" style="--d:${i*.12}s"><div class="thumb"><span aria-hidden="true">📅</span><img src="${b.img || `images/${b.file || "booking-" + slug(b.name)}.jpg`}" alt="${escP(b.name)}" style="${imgStyle(b)}" loading="lazy" onerror="this.remove()"></div><div class="cbody"><h3>${escP(b.name)}</h3><p>${escP(b.desc)}</p><div class="price">${escP(b.price)}${b.old ? ` <s class="pl">${escP(b.old)}</s>` : ""}</div><a class="btn btn-sm" style="text-align:center;margin-top:12px" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(`Halo Kopkit, saya ingin booking ${b.name}.\nTanggal: \nJumlah orang: `)}" target="_blank" rel="noopener">Booking lewat WhatsApp</a></div></article>`).join("");
