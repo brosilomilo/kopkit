@@ -462,11 +462,20 @@ a {
   }
   .hero-art {
     order: -1;
-    width: min(82%,360px);
+    width: min(74%,360px);
     margin: 20px auto 0;
   }
+  /* sosial tetap tampil di HP: tab kertas di tepi kiri, sejajar foto */
   .hero-social {
-    display: none;
+    top: calc(var(--nav-h, 63px) + 56px);
+    bottom: auto;
+    z-index: 3;
+    gap: 14px;
+    padding: 12px 8px;
+  }
+  .hero-social a {
+    width: 20px;
+    height: 20px;
   }
 }
 
@@ -1105,6 +1114,33 @@ footer a {
   color: var(--w);
   display: block;
   margin-bottom: 4px;
+}
+
+/* footer: Instagram & TikTok cukup logo */
+footer .fsoc {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+footer .fsoc a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+}
+
+.fsoc svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .copy {
