@@ -462,20 +462,21 @@ a {
   }
   .hero-art {
     order: -1;
-    width: min(74%,360px);
+    width: min(70%,360px);
     margin: 20px auto 0;
   }
-  /* sosial tetap tampil di HP: tab kertas di tepi kiri, sejajar foto */
+  /* sosial tetap tampil di HP: tab kertas di tepi kiri, dekat badge 24 jam */
   .hero-social {
-    top: calc(var(--nav-h, 63px) + 56px);
-    bottom: auto;
+    /* di dalam .hero-art: menempel tepi layar, tepat di atas badge 24 jam */
+    left: calc(50% - 50vw);
+    bottom: calc(clamp(92px,16vw,132px) - 28px); /* sejajar tepi atas badge */
     z-index: 3;
     gap: 14px;
-    padding: 12px 8px;
+    padding: 10px 5px;
   }
   .hero-social a {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
 }
 
