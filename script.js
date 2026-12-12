@@ -61,6 +61,11 @@ const SOCIALS = [
 ];
 const socLinks = list => list.map(([u, n, i]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${i}</a>`).join("");
 $("#hSocial").innerHTML = socLinks(SOCIALS);
+// di HP tab sosial dipindah ke dalam area foto supaya selalu dekat badge "24 jam"
+const mqHp = matchMedia("(max-width: 820px)");
+const placeSocial = () => $(mqHp.matches ? ".hero-art" : ".hero").append($("#hSocial"));
+mqHp.addEventListener("change", placeSocial);
+placeSocial();
 $("#fSocial").innerHTML = `<strong>Ikuti kami</strong><div class="fsoc">${socLinks(SOCIALS.slice(0, 2))}</div>`;
 
 // Booking
